@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cart - GlowBeauty</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">GlowBeauty</div>
+
+    <nav>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="checkout.html">Checkout</a></li>
+        </ul>
+    </nav>
+
+    <div class="icons">
+        <a href="cart.html">
+            <i class="fas fa-shopping-cart"></i>
+        </a>
+    </div>
+
+</header>
+<h1 style="text-align:center;margin:30px;">Your Cart 🛒</h1>
+
+<div id="cart-container" class="product-container"></div>
+
+<h2 id="total" style="text-align:center;margin:20px;"></h2>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let container = document.getElementById("cart-container");
+let totalText = document.getElementById("total");
+
+let total = 0;
+
+cart.forEach((item, index) => {
+
+    total += item.price;
+
+    container.innerHTML += `
+    <div class="product-card">
+        <img src="${item.img}">
+        <h3>${item.name}</h3>
+        <p>Rs. ${item.price}</p>
+    </div>
+    `;
+});
+
+totalText.innerText = "Total: Rs. " + total;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../image"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "e commerce 2",
+		"liveServer.settings.port": 5501
+	}
+}
